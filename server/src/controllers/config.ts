@@ -10,7 +10,9 @@ const buildConfig = (strapi: Core.Strapi, hideSensitiveInfo = false) => {
   const roles = (pluginConfig('roles') as string[]) || [];
 
   return {
-    deployHook,
+    // The last path segment of a deploy hook is its secret: anyone holding the
+    // full URL can trigger deployments without authenticating.
+    deployHook: hideSensitiveInfo && deployHook ? deployHook.replace(/[^/]+\/?$/, '***') : deployHook,
     apiToken: hideSensitiveInfo && apiToken ? `${apiToken.substring(0, 6)}...` : apiToken,
     appFilter,
     teamFilter,
