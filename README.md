@@ -109,7 +109,7 @@ VERCEL_DEPLOY_PLUGIN_ROLES=strapi-super-admin
 | `VERCEL_DEPLOY_PLUGIN_API_TOKEN`   | Yes      | API token used to fetch deployments              |
 | `VERCEL_DEPLOY_PLUGIN_APP_FILTER`  | No       | Filter deployments by project name               |
 | `VERCEL_DEPLOY_PLUGIN_TEAM_FILTER` | No       | Required for Vercel team accounts                |
-| `VERCEL_DEPLOY_PLUGIN_ROLES`       | No       | Allowed Strapi roles                             |
+| `VERCEL_DEPLOY_PLUGIN_ROLES`       | No       | Admin role codes allowed to view and trigger deployments (enforced on the server). Empty allows every admin |
 
 ---
 
